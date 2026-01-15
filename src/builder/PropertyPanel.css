@@ -1,0 +1,105 @@
+.property-panel {
+    background: var(--bg-primary);
+    border-left: 2px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.panel-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-12) var(--space-6);
+    text-align: center;
+    color: var(--text-tertiary);
+    min-height: 400px;
+}
+
+.panel-empty .empty-icon {
+    margin-bottom: var(--space-6);
+    opacity: 0.5;
+}
+
+.panel-empty h3 {
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    margin-bottom: var(--space-3);
+}
+
+.panel-empty p {
+    color: var(--text-tertiary);
+    font-size: 0.875rem;
+    max-width: 250px;
+}
+
+.panel-header {
+    padding: var(--space-6);
+    border-bottom: 1px solid var(--border-color);
+    background: linear-gradient(135deg, var(--primary-50), var(--accent-50));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+    background: linear-gradient(135deg, var(--primary-600), var(--accent-600));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.component-badge {
+    padding: var(--space-1) var(--space-3);
+    background: var(--primary-500);
+    color: white;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.panel-content {
+    flex: 1;
+    padding: var(--space-6);
+}
+
+.form-group {
+    margin-bottom: var(--space-6);
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+    font-size: 0.875rem;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 60px;
+    font-family: inherit;
+}
+
+.form-hint {
+    padding: var(--space-3) var(--space-4);
+    background: var(--primary-50);
+    border-left: 3px solid var(--primary-500);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin: var(--space-4) 0;
+}
+
+@media (max-width: 1024px) {
+    .property-panel {
+        border-left: none;
+        border-top: 2px solid var(--border-color);
+        max-height: 400px;
+    }
+}

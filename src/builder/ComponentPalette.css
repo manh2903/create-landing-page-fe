@@ -1,0 +1,118 @@
+.component-palette {
+    background: var(--bg-primary);
+    border-right: 2px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.palette-header {
+    padding: var(--space-6);
+    border-bottom: 1px solid var(--border-color);
+    background: linear-gradient(135deg, var(--primary-50), var(--accent-50));
+}
+
+.palette-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+    background: linear-gradient(135deg, var(--primary-600), var(--accent-600));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.palette-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+.palette-list {
+    flex: 1;
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.palette-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--bg-primary);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    text-align: left;
+}
+
+.palette-item:hover {
+    border-color: var(--primary-500);
+    background: var(--primary-50);
+    transform: translateX(4px);
+    box-shadow: var(--shadow-md);
+}
+
+.palette-item-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+    transition: transform var(--transition-base);
+}
+
+.palette-item:hover .palette-item-icon {
+    transform: scale(1.2);
+}
+
+.palette-item-content {
+    flex: 1;
+}
+
+.palette-item-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+}
+
+.palette-item-description {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.palette-footer {
+    padding: var(--space-4);
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+}
+
+.palette-tip {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.palette-tip strong {
+    color: var(--text-primary);
+}
+
+@media (max-width: 1024px) {
+    .component-palette {
+        border-right: none;
+        border-bottom: 2px solid var(--border-color);
+    }
+
+    .palette-list {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .palette-item {
+        min-width: 200px;
+    }
+}

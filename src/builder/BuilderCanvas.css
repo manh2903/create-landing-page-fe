@@ -1,0 +1,126 @@
+.builder-canvas {
+    background: var(--bg-secondary);
+    overflow-y: auto;
+    position: relative;
+}
+
+.canvas-container {
+    min-height: 100%;
+    padding: var(--space-6);
+}
+
+.canvas-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    text-align: center;
+    color: var(--text-tertiary);
+}
+
+.empty-icon {
+    margin-bottom: var(--space-6);
+    opacity: 0.5;
+}
+
+.canvas-empty h3 {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-3);
+}
+
+.canvas-empty p {
+    color: var(--text-tertiary);
+    max-width: 400px;
+}
+
+.canvas-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    box-shadow: var(--shadow-2xl);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.canvas-component {
+    position: relative;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border: 3px solid transparent;
+}
+
+.canvas-component:hover {
+    border-color: var(--primary-300);
+}
+
+.canvas-component.selected {
+    border-color: var(--primary-600);
+    box-shadow: 0 0 0 4px var(--primary-100);
+}
+
+.canvas-component.dragging {
+    opacity: 0.5;
+}
+
+.component-controls {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    display: flex;
+    gap: var(--space-2);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    z-index: 10;
+}
+
+.canvas-component:hover .component-controls,
+.canvas-component.selected .component-controls {
+    opacity: 1;
+}
+
+.component-control-btn,
+.component-drag-handle {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-md);
+}
+
+.component-control-btn:hover {
+    transform: scale(1.1);
+}
+
+.delete-btn:hover {
+    background: var(--error);
+    border-color: var(--error);
+    color: white;
+}
+
+.component-drag-handle {
+    cursor: move;
+    color: var(--text-secondary);
+}
+
+.component-drag-handle:hover {
+    background: var(--primary-500);
+    border-color: var(--primary-500);
+    color: white;
+}
+
+@media (max-width: 1024px) {
+    .canvas-container {
+        padding: var(--space-4);
+    }
+
+    .component-controls {
+        opacity: 1;
+    }
+}
